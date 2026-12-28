@@ -53,9 +53,29 @@ function setOpen(section, open) {
   section.querySelector(".panel").classList.toggle("open", open);
 }
 
+// The tilted panel on each card: a coloured edge behind a patterned navy face.
+const PATTERNS = {
+  curve: '<path d="M4 44C18 44 20 12 32 12S46 44 60 44M4 50H60M32 12V50"/>',
+  bars: '<path d="M8 50V34M20 50V22M32 50V30M44 50V10M56 50V18"/>',
+  network: '<path d="M14 16 48 12 34 34 14 16M34 34 12 50M34 34 54 48"/><circle cx="14" cy="16" r="4"/><circle cx="48" cy="12" r="4"/><circle cx="34" cy="34" r="5"/><circle cx="12" cy="50" r="4"/><circle cx="54" cy="48" r="4"/>',
+  table: '<path d="M8 12H56V50H8ZM8 24H56M8 37H56M24 12V50M40 12V50"/>'
+};
+const PANEL = "M42 30 312 1Q357-3 357 44V262Q357 305 312 300L42 276Q0 271 0 230V74Q0 35 42 30Z";
+let panelCount = 0;
+
+function panelArt(name) {
+  const id = "pattern-" + panelCount++;
+  return `<svg viewBox="-2 -4 382 326" aria-hidden="true">
+    <defs><pattern id="${id}" width="78" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">${PATTERNS[name] || ""}</pattern></defs>
+    <path class="edge" d="${PANEL}" transform="translate(19 17)"/>
+    <g class="front"><path class="face" d="${PANEL}"/><path d="${PANEL}" fill="url(#${id})"/></g>
+  </svg>`;
+}
+
 for (const skill of SKILLS) {
   const section = el("div", "skill");
   section.id = skill.id;
+  section.style.setProperty("--accent", skill.colour);
 
   const heading = el("h3");
   const toggle = el("button", "skill-toggle", skill.title);
@@ -77,9 +97,12 @@ for (const skill of SKILLS) {
     const button = el("button", "card");
     button.type = "button";
     button.setAttribute("aria-haspopup", "dialog");
-    button.append(el("span", "card-title", card.title), el("span", "card-result", card.result));
+    const face = el("span", "card-face");
+    face.innerHTML = panelArt(skill.pattern);
+    face.append(el("span", card.title.length > 40 ? "card-title long" : "card-title", card.title));
+    button.append(face, el("span", "card-result", card.result));
     if (card.status) button.append(el("span", "card-status", card.status));
-    button.append(el("span", "card-more", "Read more"));
+    button.append(el("span", "card-more", "View project"));
     button.addEventListener("click", () => openProject(card));
     cards.append(button);
   }

@@ -94,18 +94,30 @@ h2 {
 .panel-pad > p { max-width: 62ch; font-size: 1.15rem; }
 .skill-names { color: var(--muted); margin-top: .75rem; max-width: 75ch; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin-top: 2rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(1.25rem, 2.5vw, 2.25rem); margin-top: 2.25rem; }
 .card {
-  display: flex; flex-direction: column; text-align: left; gap: 1rem; min-height: 16rem;
-  padding: 1.5rem; border: 0; background: var(--navy-raised); transition: background .2s;
+  display: flex; flex-direction: column; text-align: left;
+  padding: 1.5rem; border: 0; border-radius: 1.75rem; background: var(--bone); color: var(--navy);
 }
-.card:hover { background: var(--blue); }
-.card:focus-visible { outline-offset: -3px; }
-.card-result { font-size: 1.35rem; line-height: 1.35; font-weight: 500; }
-.card-title { color: var(--muted); }
-.card:hover .card-title, .card:hover .card-status { color: var(--bone); }
-.card-status { color: var(--amber); font-size: .95rem; }
-.card-more { margin-top: auto; text-decoration: underline; text-underline-offset: .25em; font-weight: 500; }
+.card:focus-visible { outline-offset: -6px; outline-color: var(--blue); }
+.card-face { position: relative; display: block; width: 100%; max-width: 23rem; margin-inline: auto; }
+.card-face svg { display: block; width: 100%; height: auto; overflow: visible; }
+.card-face .edge { fill: var(--accent); }
+.card-face .face { fill: var(--navy); stroke: var(--bone); stroke-width: 2; }
+.card-face pattern { fill: none; stroke: #2a3170; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.card-face .front { transition: transform .25s ease; }
+.card:hover .front { transform: translate(8px, 7px); }
+.card-title {
+  position: absolute; left: 11%; right: 13%; top: 48%; transform: translateY(-50%);
+  border-left: 3px solid var(--accent); padding: .35rem 0 .35rem 1.1rem; color: var(--bone);
+  font: 400 clamp(2.1rem, 2.9vw, 2.75rem)/1.02 var(--display); text-wrap: balance;
+}
+.card-title.long { font-size: clamp(1.7rem, 2.1vw, 2rem); line-height: 1.08; }
+.card-result { font-size: 1.15rem; line-height: 1.45; font-weight: 500; margin: 1.4rem 0 .5rem; }
+.card-status { font-size: .95rem; color: #555a7c; }
+.card > :nth-last-child(2) { margin-bottom: 1.25rem; }
+.card-more { margin-top: auto; padding: .8rem 1rem; border-radius: .6rem; background: #dcdffb; text-align: center; font-weight: 600; transition: background .2s, color .2s; }
+.card:hover .card-more { background: var(--blue); color: var(--bone); }
 
 /* Project dialog */
 dialog {
