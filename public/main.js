@@ -7,7 +7,7 @@ function el(tag, className, text) {
   return node;
 }
 
-/* ---------- Skill sections and cards ---------- */
+/* ---------- Project details and card shapes ---------- */
 
 const dialog = document.getElementById("project");
 const dialogBody = document.getElementById("project-body");
@@ -48,11 +48,6 @@ dialog.addEventListener("click", (event) => {
   if (!inside) dialog.close();
 });
 
-function setOpen(section, open) {
-  section.querySelector(".skill-toggle").setAttribute("aria-expanded", String(open));
-  section.querySelector(".panel").classList.toggle("open", open);
-}
-
 // Each section's cards take a shape from its field. This draws the top of the
 // card; style.css draws the rest (.card.bell, .card.bars and so on).
 const SHAPES = {
@@ -78,26 +73,87 @@ function cardTop(shape) {
   return `<svg class="card-top" viewBox="0 0 360 130" aria-hidden="true">${SHAPES[shape] || ""}</svg>`;
 }
 
+/* ---------- Skill tiles ---------- */
+
+const ICONS = {
+  bell: '<path d="M3 21V14H8V21ZM10 21V11H15V21ZM17 21V8H22V21ZM3 9 9 5 13 7 21 2M17 2H21V6"/>',
+  bars: '<path d="M2 3V21H22M7 17V11M12 17V7M17 17V13"/>',
+  chip: '<path d="M6 6H18V18H6ZM10 10H14V14H10ZM9 2V6M15 2V6M9 18V22M15 18V22M2 9H6M2 15H6M18 9H22M18 15H22"/>',
+  database: '<path d="M4 5C4 1.7 20 1.7 20 5V19C20 22.3 4 22.3 4 19ZM4 5C4 8.3 20 8.3 20 5M4 9.7C4 13 20 13 20 9.7M4 14.4C4 17.7 20 17.7 20 14.4"/>'
+};
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M14 5 21 12 14 19"/></svg>';
+
+// Candlesticks: [open, close, low, high] measured from the top
+const CANDLES = [[128, 146, 118, 152], [112, 138, 100, 144], [118, 130, 108, 146], [92, 122, 84, 134], [70, 100, 58, 112], [44, 78, 30, 92], [24, 50, 6, 68], [46, 66, 34, 84], [58, 88, 46, 104], [30, 62, 18, 76]];
+
+// Points that outline and fill a brain seen from the side
+const BRAIN = [[18, 74], [24, 50], [42, 30], [68, 16], [98, 10], [128, 14], [154, 26], [174, 46], [184, 72], [178, 98], [158, 112], [132, 118], [112, 108], [86, 108], [58, 106], [32, 96],
+  [50, 58], [48, 82], [74, 44], [78, 74], [102, 36], [104, 66], [100, 90], [130, 44], [128, 76], [134, 98], [156, 60], [156, 88], [122, 140], [132, 158], [108, 128]];
+
+function brainMesh() {
+  let lines = "", dots = "";
+  BRAIN.forEach(([x, y], i) => {
+    for (const [a, b] of BRAIN.slice(i + 1)) {
+      if (Math.hypot(a - x, b - y) < 36) lines += `M${x} ${y}L${a} ${b}`;
+    }
+    dots += `<circle cx="${x}" cy="${y}" r="2.6"/>`;
+  });
+  return `<path d="${lines}" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".75"/><g fill="currentColor">${dots}</g>`;
+}
+
+const TILE_ART = {
+  bell: CANDLES.map(([top, bottom, low, high], i) => {
+    const x = 6 + i * 20;
+    return `<g fill="currentColor" opacity="${0.35 + i * 0.065}"><rect x="${x}" y="${top}" width="11" height="${bottom - top}" rx="1"/><rect x="${x + 4.75}" y="${low}" width="1.5" height="${high - low}"/></g>`;
+  }).join(""),
+  bars: [48, 84, 64, 46, 62, 90, 118].map((height, i) =>
+    `<rect x="${6 + i * 28}" y="${156 - height}" width="17" height="${height}" rx="2" fill="currentColor" opacity="${0.4 + i * 0.08}"/>`).join("") +
+    '<path d="M2 78C30 74 40 40 62 40S92 66 112 58S150 8 196 10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M0 157H200" stroke="currentColor" opacity=".5"/>',
+  chip: brainMesh(),
+  database: [0, 1, 2].map((i) => {
+    const y = 26 + i * 40;
+    return `<path d="M40 ${y}V${y + 34}C40 ${y + 60} 170 ${y + 60} 170 ${y + 34}V${y}" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6"/><circle cx="148" cy="${y + 34}" r="3" fill="currentColor"/>`;
+  }).join("") + '<ellipse cx="105" cy="26" rx="65" ry="19" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="1.6"/>'
+};
+
+const tileList = document.getElementById("skill-tiles");
+const detailList = document.getElementById("skill-details");
+
+// Show one section's projects. Pass null to close them all.
+function showSkill(id) {
+  for (const skill of SKILLS) {
+    document.getElementById(skill.id).hidden = skill.id !== id;
+    document.getElementById(skill.id + "-tile").setAttribute("aria-expanded", String(skill.id === id));
+  }
+}
+
 for (const skill of SKILLS) {
-  const section = el("div", "skill");
-  section.id = skill.id;
-  section.style.setProperty("--accent", skill.colour);
+  const tile = el("button", "tile");
+  tile.type = "button";
+  tile.id = skill.id + "-tile";
+  tile.style.setProperty("--accent", skill.colour);
+  tile.setAttribute("aria-expanded", "false");
+  tile.setAttribute("aria-controls", skill.id);
+  tile.innerHTML = `<svg class="tile-art" viewBox="0 0 206 166" aria-hidden="true">${TILE_ART[skill.shape] || ""}</svg>
+    <span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[skill.shape] || ""}</svg></span>`;
+  const more = el("span", "tile-more", "See projects");
+  more.insertAdjacentHTML("beforeend", ARROW);
+  tile.append(el("span", "tile-title", skill.title), el("span", "tile-text", skill.intro), more);
+  tileList.append(tile);
 
-  const heading = el("h3");
-  const toggle = el("button", "skill-toggle", skill.title);
-  toggle.type = "button";
-  toggle.setAttribute("aria-expanded", "false");
-  toggle.setAttribute("aria-controls", skill.id + "-panel");
-  const sign = el("span", "sign");
-  sign.setAttribute("aria-hidden", "true");
-  toggle.append(sign);
-  toggle.addEventListener("click", () => setOpen(section, toggle.getAttribute("aria-expanded") !== "true"));
-  heading.append(toggle);
+  const detail = el("div", "detail");
+  detail.id = skill.id;
+  detail.hidden = true;
+  detail.style.setProperty("--accent", skill.colour);
+  const head = el("div", "detail-head");
+  const close = el("button", "detail-close", "Close");
+  close.type = "button";
+  close.setAttribute("aria-label", "Close " + skill.title);
+  head.append(el("h3", "", skill.title), close);
+  const chips = el("ul", "chips");
+  chips.setAttribute("aria-label", "Skills");
+  chips.append(...skill.skills.map((name) => el("li", "", name)));
 
-  const panel = el("div", "panel");
-  panel.id = skill.id + "-panel";
-  const inner = el("div", "panel-inner");
-  const pad = el("div", "panel-pad");
   const cards = el("div", "cards");
   for (const card of skill.cards) {
     const button = el("button", "card " + skill.shape);
@@ -109,27 +165,51 @@ for (const skill of SKILLS) {
     if (card.status) body.append(el("span", "card-status", card.status));
     body.append(el("span", "card-more", "View project"));
     button.append(body);
-    button.addEventListener("click", () => openProject(card));
+    button.addEventListener("click", () => {
+      dialog.style.setProperty("--accent", skill.colour);
+      openProject(card);
+    });
     cards.append(button);
   }
-  pad.append(el("p", "", skill.summary), el("p", "skill-names", skill.skills.join(", ")), cards);
-  inner.append(pad);
-  panel.append(inner);
-  section.append(heading, panel);
-  document.getElementById("skill-list").append(section);
+  detail.append(head, el("p", "", skill.summary), chips, cards);
+  detailList.append(detail);
+
+  tile.addEventListener("click", () => {
+    if (tile.getAttribute("aria-expanded") === "true") return showSkill(null);
+    showSkill(skill.id);
+    detail.scrollIntoView();
+  });
+  close.addEventListener("click", () => {
+    showSkill(null);
+    tile.focus();
+  });
 }
 
 // Links such as #analytics open that section.
 function openFromHash(hash) {
-  const section = SKILLS.some((s) => "#" + s.id === hash) && document.querySelector(hash);
-  if (section) setOpen(section, true);
-  return section;
+  const skill = SKILLS.find((s) => "#" + s.id === hash);
+  if (skill) showSkill(skill.id);
+  return skill;
 }
 document.querySelectorAll(".roles a").forEach((link) => {
   link.addEventListener("click", () => openFromHash(link.hash));
 });
 const linked = openFromHash(location.hash);
-if (linked) linked.scrollIntoView();
+if (linked) document.getElementById(linked.id).scrollIntoView();
+
+/* ---------- Underline the current section in the menu ---------- */
+
+const navLinks = [...document.querySelectorAll(".site-header nav a")];
+const spy = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    for (const link of navLinks) {
+      if (link.hash === "#" + entry.target.id) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  }
+}, { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("main > section").forEach((section) => spy.observe(section));
 
 /* ---------- 357 frauds, one caught ---------- */
 

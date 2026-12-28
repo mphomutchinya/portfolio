@@ -6,8 +6,10 @@
    change the text. Keep the comma between blocks.
 
    Section look
-     colour    the edge behind each card
+     colour    the colour of the tile and its project cards
      shape     "bell", "bars", "chip" or "database"
+     intro     the text on the tile
+     summary   the text shown above the project cards
 
    Card fields
      title     required
@@ -27,9 +29,10 @@
 const SKILLS = [
   {
     id: "financial-modelling",
-    colour: "#ffb547",
+    colour: "#ff7a1a",
     shape: "bell",
-    title: "Financial modelling & risk",
+    title: "Financial Modelling & Risk",
+    intro: "Build and analyse financial models, optimise portfolios, and assess risk using advanced quantitative techniques.",
     summary:
       "Credit scorecards, expected credit loss, forecasts and scenario analysis, built so a risk committee can follow how each number was reached.",
     skills: ["Credit scoring", "IFRS 9 expected credit loss", "Forecasting", "Scenario analysis", "Stochastic modelling", "Python", "R"],
@@ -71,9 +74,10 @@ const SKILLS = [
   },
   {
     id: "analytics",
-    colour: "#ff6b5e",
+    colour: "#3b9dff",
     shape: "bars",
     title: "Analytics & BI",
+    intro: "Turn complex data into actionable insights with analytics, dashboards and business intelligence.",
     summary:
       "Dashboards and analysis that point to a decision: what is going wrong, where it is happening, and what to do next.",
     skills: ["Power BI", "Advanced Excel", "SQL", "KPI design", "Dashboards"],
@@ -108,9 +112,10 @@ const SKILLS = [
   },
   {
     id: "ai-engineering",
-    colour: "#22b8b0",
+    colour: "#35d68c",
     shape: "chip",
-    title: "AI engineering",
+    title: "AI Engineering",
+    intro: "Build intelligent systems, from machine learning models to AI assistants and automated workflows.",
     summary:
       "AI assistants and automated workflows that take repetitive work off a team, from answering enquiries to sending invoices.",
     skills: ["n8n agentic workflows", "LLM applications", "NLP", "AWS machine learning", "Prompt engineering"],
@@ -139,9 +144,10 @@ const SKILLS = [
   },
   {
     id: "data-engineering",
-    colour: "#8d97ff",
+    colour: "#a56bff",
     shape: "database",
-    title: "Data engineering",
+    title: "Data Engineering",
+    intro: "Build pipelines that collect, clean and stream data, ready for analysis and modelling.",
     summary:
       "The groundwork behind the models: collecting, cleaning and reshaping data so that analysis starts from something reliable.",
     skills: ["Python and pandas ETL", "SQL", "Power Query", "AWS S3", "AWS Glue concepts"],
