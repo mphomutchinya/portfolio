@@ -94,29 +94,40 @@ h2 {
 .panel-pad > p { max-width: 62ch; font-size: 1.15rem; }
 .skill-names { color: var(--muted); margin-top: .75rem; max-width: 75ch; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(1.25rem, 2.5vw, 2.25rem); margin-top: 2.25rem; }
+.cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 2.75rem clamp(1.75rem, 3vw, 2.75rem); margin-top: 2.25rem; padding: 0 10px 14px 0;
+}
+/* The coloured edge is a hard shadow, so it follows whatever shape the card is. */
 .card {
-  display: flex; flex-direction: column; text-align: left;
-  padding: 1.5rem; border: 0; border-radius: 1.75rem; background: var(--bone); color: var(--navy);
+  position: relative; display: flex; flex-direction: column; text-align: left;
+  padding: 0; border: 0; background: none; color: var(--navy);
+  filter: drop-shadow(9px 9px 0 var(--accent)); transition: transform .2s ease, filter .2s ease;
 }
-.card:focus-visible { outline-offset: -6px; outline-color: var(--blue); }
-.card-face { position: relative; display: block; width: 100%; max-width: 23rem; margin-inline: auto; }
-.card-face svg { display: block; width: 100%; height: auto; overflow: visible; }
-.card-face .edge { fill: var(--accent); }
-.card-face .face { fill: var(--navy); stroke: var(--bone); stroke-width: 2; }
-.card-face pattern { fill: none; stroke: #2a3170; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.card-face .front { transition: transform .25s ease; }
-.card:hover .front { transform: translate(8px, 7px); }
-.card-title {
-  position: absolute; left: 11%; right: 13%; top: 48%; transform: translateY(-50%);
-  border-left: 3px solid var(--accent); padding: .35rem 0 .35rem 1.1rem; color: var(--bone);
-  font: 400 clamp(2.1rem, 2.9vw, 2.75rem)/1.02 var(--display); text-wrap: balance;
-}
-.card-title.long { font-size: clamp(1.7rem, 2.1vw, 2rem); line-height: 1.08; }
-.card-result { font-size: 1.15rem; line-height: 1.45; font-weight: 500; margin: 1.4rem 0 .5rem; }
-.card-status { font-size: .95rem; color: #555a7c; }
-.card > :nth-last-child(2) { margin-bottom: 1.25rem; }
-.card-more { margin-top: auto; padding: .8rem 1rem; border-radius: .6rem; background: #dcdffb; text-align: center; font-weight: 600; transition: background .2s, color .2s; }
+.card:hover { transform: translate(5px, 5px); filter: drop-shadow(4px 4px 0 var(--accent)); }
+.card:focus-visible { outline-offset: 2px; }
+.card-top { display: block; width: 100%; height: auto; margin-bottom: -1px; }
+.card-top .paper { fill: var(--bone); }
+.card-top .accent { fill: var(--accent); }
+.card-top .solid { fill: var(--navy); }
+.card-top .lid { fill: #dcdffb; stroke: var(--navy); stroke-width: 2.5; }
+.card-top .ink { fill: none; stroke: var(--navy); stroke-width: 2.5; }
+.card-top .accent-line { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.card-body { flex: 1; display: flex; flex-direction: column; background: var(--bone); padding: 1.1rem 1.5rem 1.5rem; }
+
+.card.bell .card-body { border-radius: 0 0 1.75rem 1.75rem; }
+.card.database .card-body { border-radius: 0 0 50% 50% / 0 0 2.25rem 2.25rem; padding-bottom: 3.25rem; }
+.card.chip { margin: 12px; background: var(--bone); border-radius: .75rem; }
+.card.chip .card-body { border-radius: .75rem; }
+.card.chip::before, .card.chip::after { content: ""; position: absolute; z-index: -1; }
+.card.chip::before { inset: -12px 1.5rem; background: linear-gradient(90deg, transparent 32%, var(--bone) 32% 68%, transparent 68%) 0 0 / 40px 100% round; }
+.card.chip::after { inset: 1.5rem -12px; background: linear-gradient(transparent 32%, var(--bone) 32% 68%, transparent 68%) 0 0 / 100% 40px round; }
+
+.card-title { font: 400 clamp(2rem, 2.6vw, 2.4rem)/1.04 var(--display); text-wrap: balance; }
+.card-result { line-height: 1.5; font-weight: 500; margin-top: .75rem; }
+.card-status { font-size: .95rem; color: #555a7c; margin-top: .4rem; }
+.card-more { margin-top: auto; padding: .8rem 1rem; border-radius: .5rem; background: #dcdffb; text-align: center; font-weight: 600; transition: background .2s, color .2s; }
+.card-body > :nth-last-child(2) { margin-bottom: 1.4rem; }
 .card:hover .card-more { background: var(--blue); color: var(--bone); }
 
 /* Project dialog */

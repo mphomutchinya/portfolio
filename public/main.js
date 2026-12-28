@@ -53,23 +53,29 @@ function setOpen(section, open) {
   section.querySelector(".panel").classList.toggle("open", open);
 }
 
-// The tilted panel on each card: a coloured edge behind a patterned navy face.
-const PATTERNS = {
-  curve: '<path d="M4 44C18 44 20 12 32 12S46 44 60 44M4 50H60M32 12V50"/>',
-  bars: '<path d="M8 50V34M20 50V22M32 50V30M44 50V10M56 50V18"/>',
-  network: '<path d="M14 16 48 12 34 34 14 16M34 34 12 50M34 34 54 48"/><circle cx="14" cy="16" r="4"/><circle cx="48" cy="12" r="4"/><circle cx="34" cy="34" r="5"/><circle cx="12" cy="50" r="4"/><circle cx="54" cy="48" r="4"/>',
-  table: '<path d="M8 12H56V50H8ZM8 24H56M8 37H56M24 12V50M40 12V50"/>'
+// Each section's cards take a shape from its field. This draws the top of the
+// card; style.css draws the rest (.card.bell, .card.bars and so on).
+const SHAPES = {
+  // A normal distribution with its tail shaded past a cut-off
+  bell: `<path class="paper" d="M0 131V122C95 120 112 4 180 4S265 120 360 122V131Z"/>
+    <path class="accent" d="M260 131V62.25C284.5 91.5 312.5 121 360 122V131Z"/>
+    <path class="ink" d="M260 66V131" stroke-dasharray="5 6"/>`,
+  // A bar chart
+  bars: `<path class="paper" d="M0 131V86H54V131ZM76 131V58H130V131ZM153 131V74H207V131ZM230 131V34H284V131ZM306 131V4H360V131ZM0 112H360V131H0Z"/>`,
+  // A processor with circuit traces
+  chip: `<path class="ink" d="M24 40H92L116 58H140M24 74H140M24 108H92L116 90H140M336 40H268L244 58H220M336 74H220M336 108H268L244 90H220"/>
+    <rect class="solid" x="140" y="34" width="80" height="80" rx="8"/>
+    <path class="accent-line" d="M162 92 180 52 198 92M168 80H192"/>
+    <g class="accent"><circle cx="24" cy="40" r="6"/><circle cx="24" cy="74" r="6"/><circle cx="24" cy="108" r="6"/><circle cx="336" cy="40" r="6"/><circle cx="336" cy="74" r="6"/><circle cx="336" cy="108" r="6"/></g>`,
+  // A database cylinder
+  database: `<path class="paper" d="M0 34A180 32 0 0 1 360 34V131H0Z"/>
+    <ellipse class="lid" cx="180" cy="34" rx="178" ry="30"/>
+    <path class="ink" d="M0 66A180 32 0 0 0 360 66"/>
+    <g class="accent"><circle cx="300" cy="76" r="6"/><circle cx="322" cy="71" r="6"/></g>`
 };
-const PANEL = "M42 30 312 1Q357-3 357 44V262Q357 305 312 300L42 276Q0 271 0 230V74Q0 35 42 30Z";
-let panelCount = 0;
 
-function panelArt(name) {
-  const id = "pattern-" + panelCount++;
-  return `<svg viewBox="-2 -4 382 326" aria-hidden="true">
-    <defs><pattern id="${id}" width="78" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">${PATTERNS[name] || ""}</pattern></defs>
-    <path class="edge" d="${PANEL}" transform="translate(19 17)"/>
-    <g class="front"><path class="face" d="${PANEL}"/><path d="${PANEL}" fill="url(#${id})"/></g>
-  </svg>`;
+function cardTop(shape) {
+  return `<svg class="card-top" viewBox="0 0 360 130" aria-hidden="true">${SHAPES[shape] || ""}</svg>`;
 }
 
 for (const skill of SKILLS) {
@@ -94,15 +100,15 @@ for (const skill of SKILLS) {
   const pad = el("div", "panel-pad");
   const cards = el("div", "cards");
   for (const card of skill.cards) {
-    const button = el("button", "card");
+    const button = el("button", "card " + skill.shape);
     button.type = "button";
     button.setAttribute("aria-haspopup", "dialog");
-    const face = el("span", "card-face");
-    face.innerHTML = panelArt(skill.pattern);
-    face.append(el("span", card.title.length > 40 ? "card-title long" : "card-title", card.title));
-    button.append(face, el("span", "card-result", card.result));
-    if (card.status) button.append(el("span", "card-status", card.status));
-    button.append(el("span", "card-more", "View project"));
+    button.innerHTML = cardTop(skill.shape);
+    const body = el("span", "card-body");
+    body.append(el("span", "card-title", card.title), el("span", "card-result", card.result));
+    if (card.status) body.append(el("span", "card-status", card.status));
+    body.append(el("span", "card-more", "View project"));
+    button.append(body);
     button.addEventListener("click", () => openProject(card));
     cards.append(button);
   }

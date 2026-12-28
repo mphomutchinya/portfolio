@@ -6,8 +6,8 @@
    change the text. Keep the comma between blocks.
 
    Section look
-     colour    the edge behind each card's panel
-     pattern   "curve", "bars", "network" or "table"
+     colour    the edge behind each card
+     shape     "bell", "bars", "chip" or "database"
 
    Card fields
      title     required
@@ -28,7 +28,7 @@ const SKILLS = [
   {
     id: "financial-modelling",
     colour: "#ffb547",
-    pattern: "curve",
+    shape: "bell",
     title: "Financial modelling & risk",
     summary:
       "Credit scorecards, expected credit loss, forecasts and scenario analysis, built so a risk committee can follow how each number was reached.",
@@ -72,7 +72,7 @@ const SKILLS = [
   {
     id: "analytics",
     colour: "#ff6b5e",
-    pattern: "bars",
+    shape: "bars",
     title: "Analytics & BI",
     summary:
       "Dashboards and analysis that point to a decision: what is going wrong, where it is happening, and what to do next.",
@@ -109,7 +109,7 @@ const SKILLS = [
   {
     id: "ai-engineering",
     colour: "#22b8b0",
-    pattern: "network",
+    shape: "chip",
     title: "AI engineering",
     summary:
       "AI assistants and automated workflows that take repetitive work off a team, from answering enquiries to sending invoices.",
@@ -140,7 +140,7 @@ const SKILLS = [
   {
     id: "data-engineering",
     colour: "#8d97ff",
-    pattern: "table",
+    shape: "database",
     title: "Data engineering",
     summary:
       "The groundwork behind the models: collecting, cleaning and reshaping data so that analysis starts from something reliable.",
