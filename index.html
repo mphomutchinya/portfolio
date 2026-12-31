@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mpho Mutchinya | Financial modelling, analytics and AI</title>
+  <meta name="description" content="Portfolio of Mpho Mutchinya: credit risk models, fraud analytics, dashboards and AI automation. Based in Roodepoort, South Africa.">
+  <!-- Link previews on LinkedIn, WhatsApp, X and others -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mphomutchinya.github.io/portfolio/">
+  <meta property="og:title" content="Mpho Mutchinya | Financial modelling, analytics and AI">
+  <meta property="og:description" content="Portfolio of Mpho Mutchinya: credit risk models, fraud analytics, dashboards and AI automation. Based in Roodepoort, South Africa.">
+  <meta property="og:image" content="https://mphomutchinya.github.io/portfolio/images/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Mpho Mutchinya with the line: I build credit, fraud and forecasting models, and the dashboards and AI tools that put them to work.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mpho Mutchinya | Financial modelling, analytics and AI">
+  <meta name="twitter:description" content="Portfolio of Mpho Mutchinya: credit risk models, fraud analytics, dashboards and AI automation. Based in Roodepoort, South Africa.">
+  <meta name="twitter:image" content="https://mphomutchinya.github.io/portfolio/images/preview.png">
+  <meta name="twitter:image:alt" content="Mpho Mutchinya with the line: I build credit, fraud and forecasting models, and the dashboards and AI tools that put them to work.">
+  <meta name="theme-color" content="#04071a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff7a1a'/%3E%3Cpath d='M6 25V7l10 11L26 7v18' fill='none' stroke='%2304071a' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#home">Mpho <span>Mutchinya</span></a>
+    <nav aria-label="Main">
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <canvas id="paths" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <!-- Each line opens its section below -->
+        <ul class="roles" aria-label="What I do">
+          <li><a href="#financial-modelling">Financial modelling</a></li>
+          <li><a href="#analytics">Analytics &amp; BI</a></li>
+          <li><a href="#ai-engineering">AI engineering</a></li>
+          <li><a href="#data-engineering">Data engineering</a></li>
+        </ul>
+        <h1>I’m Mpho Mutchinya. I build credit, fraud and forecasting models, and the dashboards and AI tools that put them to work.</h1>
+        <div class="actions">
+          <a class="button" href="Mpho_Mutchinya_CV2027.pdf" target="_blank" rel="noopener">View my CV</a>
+          <a href="https://github.com/mphomutchinya" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/mpho-mutchinya/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <img class="portrait" src="images/mpho-portrait.webp" width="900" height="920" alt="Mpho Mutchinya in clear-framed glasses and a white shirt" fetchpriority="high">
+      <p class="sim-note">Behind me: simulated price paths. <button type="button" id="resim">Run it again</button></p>
+    </section>
+
+    <section class="skills" id="skills">
+      <svg class="ribbon" viewBox="0 0 1200 520" aria-hidden="true">
+        <defs>
+          <linearGradient id="ribbon-line"><stop offset="0" stop-color="#ff7a1a" stop-opacity="0"/><stop offset=".65" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff7a1a" stop-opacity=".25"/></linearGradient>
+          <linearGradient id="ribbon-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".2"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M150 330C420 330 470 130 690 130S960 330 1200 420V520H150Z" fill="url(#ribbon-fill)"/>
+        <path d="M150 330C420 330 470 130 690 130S960 330 1200 420M120 210C420 210 560 180 760 0" fill="none" stroke="url(#ribbon-line)" stroke-width="2"/>
+      </svg>
+      <div class="skills-head">
+        <div>
+          <h2>Skills <span class="soft">and</span> <em>Services</em></h2>
+          <p class="lede">Choose a section to see the projects behind it.</p>
+        </div>
+        <p class="motto"><svg viewBox="0 0 16 24" aria-hidden="true"><path d="M10 0 0 14H7L5 24 16 9H9Z"/></svg><b>Turning data into <span>intelligent solutions.</span></b></p>
+      </div>
+      <!-- Both are filled in from projects.js -->
+      <div class="tiles" id="skill-tiles"></div>
+      <div id="skill-details"></div>
+      <div class="cta-row"><a class="cta" href="#contact">Let’s build something great <span>together</span></a></div>
+      <noscript><p>Turn on JavaScript to see project cards, or visit <a href="https://github.com/mphomutchinya">my GitHub</a>.</p></noscript>
+    </section>
+
+    <section class="work" id="work">
+      <h2>Two results worth <em>a closer look</em></h2>
+
+      <article class="feature fraud">
+        <div class="feature-copy">
+          <h3>A fraud rule that missed almost everything</h3>
+          <p>Each dot is one fraud, found among 300,000 transactions. The bright one is the only fraud the existing rule caught. I built a Power BI dashboard that made the gap impossible to overlook.</p>
+          <a href="https://github.com/mphomutchinya/Fraud-dashboard" target="_blank" rel="noopener">Get the Power BI file</a>
+        </div>
+        <figure>
+          <svg id="fraud-dots" viewBox="0 0 420 340" role="img" aria-label="357 dots, one for each fraud. One is highlighted: the only fraud the rule caught."></svg>
+          <figcaption><strong>1</strong> of 357 frauds caught</figcaption>
+        </figure>
+      </article>
+
+      <article class="feature credit">
+        <div class="feature-copy">
+          <h3>A lending cut-off chosen on profit</h3>
+          <p>For FNB DataQuest 2026 I built an interpretable credit model, then asked which cut-off makes the most money after expected losses. Declining applicants above a 16% probability of default, instead of a generic 50%, improved modelled profit by R12,553,200.</p>
+          <a href="https://github.com/mphomutchinya/Robust-interactive-credit-model" target="_blank" rel="noopener">View the code</a>
+        </div>
+        <figure>
+          <div class="split" role="img" aria-label="At the 16% cut-off, 23,654 applications are approved and 12,430 are declined.">
+            <div class="approved"><strong>23,654</strong> approved</div>
+            <div class="declined"><strong>12,430</strong> declined</div>
+          </div>
+          <figcaption>Applications at the 16% cut-off. Model Gini 0.57, AUC 0.79 on holdout data.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-intro">
+        <h2>Quantitative by training, <em>practical by habit</em></h2>
+        <p>I work where finance, data and AI meet. My degree is in quantitative management, and I’m now completing an Honours in Financial Modelling, with research on portfolio optimisation in high dimensions.</p>
+        <p>I like models that lead to a decision: which loans to approve, which transactions to question, what to reorder. I also founded <a href="https://openlate.co.za/" target="_blank" rel="noopener">Openlate</a>, which builds AI assistants and automations for businesses.</p>
+      </div>
+
+      <div class="record">
+        <div>
+          <h3>Experience</h3>
+          <dl>
+            <div><dt>Openlate</dt><dd>Founder, data and AI specialist</dd><dd class="when">Nov 2026 to now</dd></div>
+            <div><dt>AfroCentric</dt><dd>Client services, second-in-command. Best Agent, first quarter of 2025</dd><dd class="when">Apr 2024 to Mar 2026</dd></div>
+            <div><dt>WesBank</dt><dd>Contact centre agent, RT46 contract</dd><dd class="when">Aug 2021 to Jul 2023</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <dl>
+            <div><dt>BCom Honours in Financial Modelling</dt><dd>University of South Africa</dd><dd class="when">In progress</dd></div>
+            <div><dt>BCom in Quantitative Management</dt><dd>University of South Africa. Distinctions in Fixed Income (94%), Equity Valuation (87%) and Financial Risk Modelling (82%)</dd><dd class="when">2022 to 2024</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <dl>
+            <div><dt>AWS Machine Learning Engineer Associate</dt><dd class="when">Jul 2026</dd></div>
+            <div><dt>AWS AI Practitioner</dt><dd class="when">May 2026</dd></div>
+            <div><dt>AWS Cloud Practitioner</dt><dd class="when">Apr 2026</dd></div>
+            <div><dt>NVIDIA Building LLM Applications with Prompt Engineering</dt><dd class="when">Mar 2026</dd></div>
+            <div><dt>Udemy MySQL for Data Analytics and BI</dt><dd class="when">Mar 2025</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Have a model, dashboard or workflow <em>in mind?</em></h2>
+      <p>Email me about roles, projects or research.</p>
+      <a class="email" href="mailto:mutchinyampho@gmail.com">mutchinyampho@gmail.com</a>
+      <div class="actions">
+        <a href="https://www.linkedin.com/in/mpho-mutchinya/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/mphomutchinya" target="_blank" rel="noopener">GitHub</a>
+        <a href="Mpho_Mutchinya_CV2027.pdf" target="_blank" rel="noopener">View my CV</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="project" aria-labelledby="project-title">
+    <button type="button" class="close" aria-label="Close project">Close</button>
+    <div id="project-body"></div>
+  </dialog>
+
+  <script src="projects.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
